@@ -1,0 +1,43 @@
+# === Secrets ===
+.env
+.env.*
+*.pem
+*.key
+aws_credentials*
+samconfig.toml
+.aws-sam/
+
+# === Data ===
+data/raw/*
+!data/raw/.gitkeep
+*.csv
+!data/sample/sample_scores.csv
+mssv_list.txt
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# === Node.js / Load Test ===
+node_modules/
+npm-debug.log*
+*.html
+*.json
+!iac/parameters/*.json
+!iac/monitoring/*.json
+!architecture/schemas/*.json
+
+# === System & IDE ===
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
