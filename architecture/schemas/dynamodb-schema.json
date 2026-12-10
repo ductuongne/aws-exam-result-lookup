@@ -14,7 +14,7 @@
   ],
   "BillingMode": "PROVISIONED",
   "ProvisionedThroughput": {
-    "ReadCapacityUnits": 500,
-    "WriteCapacityUnits": 500
+    "ReadCapacityUnits": 50,
+    "WriteCapacityUnits": 50
   }
 }
