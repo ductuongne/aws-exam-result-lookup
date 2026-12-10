@@ -1,0 +1,20 @@
+{
+  "TableName": "ExamResults",
+  "KeySchema": [
+    {
+      "AttributeName": "mssv",
+      "KeyType": "HASH"
+    }
+  ],
+  "AttributeDefinitions": [
+    {
+      "AttributeName": "mssv",
+      "AttributeType": "S"
+    }
+  ],
+  "BillingMode": "PROVISIONED",
+  "ProvisionedThroughput": {
+    "ReadCapacityUnits": 500,
+    "WriteCapacityUnits": 500
+  }
+}
