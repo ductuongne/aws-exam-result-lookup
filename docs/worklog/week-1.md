@@ -2,7 +2,7 @@
 
 - **Thời gian:** Từ ngày `04/12/2026` đến ngày `11/12/2026`
 - **Mục tiêu tuần:** Tìm hiểu cơ chế hoạt động của các dịch vụ AWS liên quan để đánh giá phương án và chốt kiến trúc hệ thống cuối cùng. Dựng kho mã nguồn Git, khởi tạo hạ tầng dịch vụ trên môi trường AWS Learner Lab, đồng thời làm sạch và chuẩn hóa toàn bộ tập dữ liệu 100000 thí sinh.
-- **Trạng thái:** Đã hoàn thành
+- **Trạng thái:** Hoàn thành
 
 ## 1. Phân công công việc
 
@@ -32,12 +32,16 @@
 *Tổng thời lượng tuần 1: `12 giờ 30 phút`*
 
 ## 2. Kết quả kỹ thuật đạt được
+- Chốt thiết kế kiến trúc hệ thống 4 tầng chịu tải đột biến (API Gateway Cache, Lambda giới hạn concurrency, ElastiCache và DynamoDB) cùng schema bảng `ExamResults`.
+- Khởi tạo hạ tầng nền tảng trên AWS Learner Lab vùng `us-east-1` (VPC, Security Groups, S3 bucket, DynamoDB).
+- Hoàn thiện và kiểm thử cục bộ bộ script Python làm sạch, chuẩn hóa tập dữ liệu 100000 thí sinh.
+- Các kết quả đạt được được nhóm trình bày chi tiết trong file báo cáo `CLCO332779_01UTExMC_BaoCaoTuan1_Thinh_Tuong.pdf` tại `/docs/reports/week-1/`
 
 ## 3. Bằng chứng triển khai
 - **Mã nguồn dự án:** Lưu trữ và quản lý phiên bản trên GitHub tại https://github.com/ductuongne/aws-exam-result-lookup
-- **Sơ đồ kiến trúc:** Thiết kế chi tiết trên Draw.io tại https://drive.google.com/file/d/1Er4lkqd3JCmLvpOFrk7X1FImuJP8iU5F/view?usp=sharing và xuất bản lưu trong thư mục `architecture/diagrams/`.
-- **Minh chứng thực thi:** Toàn bộ lịch sử commit Git và ảnh chụp xác nhận cấu hình tuần 1 được lưu tại thư mục `evidence/week-1/`.
-- **Báo cáo chi tiết:** Tổng hợp đầy đủ quy trình thiết kế và kết quả triển khai trong hai định dạng `.docx` và `.pdf` tại thư mục `docs/reports/week-1/`.
+- **Sơ đồ kiến trúc:** Thiết kế chi tiết các sơ đồ được lưu trong thư mục `architecture/diagrams/`.
+- **Minh chứng thực thi:** Toàn bộ lịch sử được commit và ảnh chụp xác nhận cấu hình tuần 1 được lưu tại thư mục `evidence/week-1/`.
+- **Báo cáo chi tiết:** Bản tổng hợp chi tiết đầy đủ quy trình thiết kế và kết quả triển khai tại thư mục `docs/reports/week-1/` gồm `CLCO332779_01UTExMC_BaoCaoTuan1_Thinh_Tuong.docx` và `CLCO332779_01UTExMC_BaoCaoTuan1_Thinh_Tuong.pdf` .
 
 ## 4. Khó khăn & Kế hoạch tuần 2
 - **Khó khăn:** Vì phải sử dụng tài khoản Learner Lab nên không thể đồng bộ chung; nhóm thống nhất dùng chung `LabRole` và nhóm dự định chia sẻ tạm thời `AWS_SESSION_TOKEN` khi phối hợp làm nhóm.
