@@ -1,0 +1,38 @@
+[
+  {
+    "ParameterKey": "EnableApiCache",
+    "ParameterValue": "true"
+  },
+  {
+    "ParameterKey": "DynamoReadCapacity",
+    "ParameterValue": "50"
+  },
+  {
+    "ParameterKey": "DynamoWriteCapacity",
+    "ParameterValue": "5"
+  },
+  {
+    "ParameterKey": "ApiThrottleRateLimit",
+    "ParameterValue": "5000"
+  },
+  {
+    "ParameterKey": "ApiThrottleBurstLimit",
+    "ParameterValue": "5000"
+  },
+  {
+    "ParameterKey": "AlertEmail",
+    "ParameterValue": "24110376@student.hcmute.edu.vn"
+  },
+  {
+    "ParameterKey": "OwnerTag",
+    "ParameterValue": "Thinh-Tuong"
+  },
+  {
+    "ParameterKey": "CreateDynamoTable",
+    "ParameterValue": "true"
+  },
+  {
+    "ParameterKey": "ApiLoggingLevel",
+    "ParameterValue": "OFF"
+  }
+]
