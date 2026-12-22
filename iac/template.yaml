@@ -43,8 +43,13 @@ Parameters:
 
   AlertEmail:
     Type: String
-    Default: "your-email@example.com"
-    Description: Địa chỉ email nhận cảnh báo từ SNS Topic.
+    Default: "24110376@student.hcmute.edu.vn"
+    Description: Địa chỉ email chính nhận cảnh báo từ SNS Topic (Tường).
+
+  SecondaryAlertEmail:
+    Type: String
+    Default: "24110339@student.hcmute.edu.vn"
+    Description: Địa chỉ email thứ hai nhận cảnh báo từ SNS Topic (Thịnh). Để trống nếu chỉ dùng 1 email.
 
   OwnerTag:
     Type: String
@@ -74,6 +79,7 @@ Parameters:
 Conditions:
   IsApiCacheEnabled: !Equals [!Ref EnableApiCache, "true"]
   ShouldCreateDynamoTable: !Equals [!Ref CreateDynamoTable, "true"]
+  HasSecondaryAlertEmail: !Not [!Equals [!Ref SecondaryAlertEmail, ""]]
 
 # ==============================================================================
 # Tài nguyên AWS (Resources)
@@ -340,14 +346,26 @@ Resources:
     Type: AWS::SNS::Topic
     Properties:
       DisplayName: ExamLookupAlerts
-      Subscription:
-        - Endpoint: !Ref AlertEmail
-          Protocol: email
       Tags:
         - Key: Project
           Value: ExamLookup
         - Key: Owner
           Value: !Ref OwnerTag
+
+  AlertSubscriptionPrimary:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref AlertTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+
+  AlertSubscriptionSecondary:
+    Type: AWS::SNS::Subscription
+    Condition: HasSecondaryAlertEmail
+    Properties:
+      TopicArn: !Ref AlertTopic
+      Protocol: email
+      Endpoint: !Ref SecondaryAlertEmail
 
   Api4XXSpikeAlarm:
     Type: AWS::CloudWatch::Alarm
@@ -460,16 +478,14 @@ Resources:
                 "width": 12,
                 "height": 6,
                 "properties": {
-                  "title": "API Gateway - Lưu lượng, Lỗi & Cache",
+                  "title": "API Gateway - Lưu lượng & Lỗi (Count, 4XX, 5XX)",
                   "region": "${AWS::Region}",
                   "stat": "Sum",
                   "period": 60,
                   "metrics": [
                     ["AWS/ApiGateway", "Count", "ApiName", "ExamResultAPI", "Stage", "prod"],
                     [".", "4XXError", ".", ".", ".", "."],
-                    [".", "5XXError", ".", ".", ".", "."],
-                    [".", "CacheHitCount", ".", ".", ".", "."],
-                    [".", "CacheMissCount", ".", ".", ".", "."]
+                    [".", "5XXError", ".", ".", ".", "."]
                   ]
                 }
               },
@@ -480,12 +496,14 @@ Resources:
                 "width": 12,
                 "height": 6,
                 "properties": {
-                  "title": "API Gateway - Độ trễ (ms)",
+                  "title": "API Gateway - Độ trễ p50 / p95 / p99 & Average (ms)",
                   "region": "${AWS::Region}",
-                  "stat": "Average",
                   "period": 60,
                   "metrics": [
-                    ["AWS/ApiGateway", "Latency", "ApiName", "ExamResultAPI", "Stage", "prod"]
+                    ["AWS/ApiGateway", "Latency", "ApiName", "ExamResultAPI", "Stage", "prod", {"stat": "p50", "label": "Latency p50"}],
+                    [".", ".", ".", ".", ".", ".", {"stat": "p95", "label": "Latency p95"}],
+                    [".", ".", ".", ".", ".", ".", {"stat": "p99", "label": "Latency p99"}],
+                    [".", ".", ".", ".", ".", ".", {"stat": "Average", "label": "Latency Avg"}]
                   ]
                 }
               },
@@ -496,14 +514,15 @@ Resources:
                 "width": 12,
                 "height": 6,
                 "properties": {
-                  "title": "Lambda - Lượt gọi, Đồng thời, Throttle & Thời gian chạy",
+                  "title": "Cache Hit / Miss (API Gateway & ElastiCache Redis)",
                   "region": "${AWS::Region}",
+                  "stat": "Sum",
                   "period": 60,
                   "metrics": [
-                    ["AWS/Lambda", "Invocations", "FunctionName", "${ExamLookupFunction}", {"stat": "Sum"}],
-                    [".", "ConcurrentExecutions", ".", ".", {"stat": "Maximum"}],
-                    [".", "Throttles", ".", ".", {"stat": "Sum"}],
-                    [".", "Duration", ".", ".", {"stat": "Average"}]
+                    ["AWS/ApiGateway", "CacheHitCount", "ApiName", "ExamResultAPI", "Stage", "prod", {"label": "API GW Cache Hit"}],
+                    [".", "CacheMissCount", ".", ".", ".", ".", {"label": "API GW Cache Miss"}],
+                    ["AWS/ElastiCache", "CacheHits", "CacheClusterId", "${ExamRedisCluster}", "CacheNodeId", "0001", {"label": "Redis Cache Hit"}],
+                    [".", "CacheMisses", ".", ".", ".", ".", {"label": "Redis Cache Miss"}]
                   ]
                 }
               },
@@ -514,13 +533,16 @@ Resources:
                 "width": 12,
                 "height": 6,
                 "properties": {
-                  "title": "ElastiCache Redis - CPU, Cache Hits & Misses",
+                  "title": "Lambda - Lượt gọi, Đồng thời, Throttle & Độ trễ (p50/p95/p99)",
                   "region": "${AWS::Region}",
                   "period": 60,
                   "metrics": [
-                    ["AWS/ElastiCache", "CPUUtilization", "CacheClusterId", "${ExamRedisCluster}", "CacheNodeId", "0001", {"stat": "Average"}],
-                    [".", "CacheHits", ".", ".", ".", ".", {"stat": "Sum"}],
-                    [".", "CacheMisses", ".", ".", ".", ".", {"stat": "Sum"}]
+                    ["AWS/Lambda", "Invocations", "FunctionName", "${ExamLookupFunction}", {"stat": "Sum"}],
+                    [".", "ConcurrentExecutions", ".", ".", {"stat": "Maximum"}],
+                    [".", "Throttles", ".", ".", {"stat": "Sum"}],
+                    [".", "Duration", ".", ".", {"stat": "p50", "label": "Duration p50"}],
+                    [".", "Duration", ".", ".", {"stat": "p95", "label": "Duration p95"}],
+                    [".", "Duration", ".", ".", {"stat": "p99", "label": "Duration p99"}]
                   ]
                 }
               },
@@ -528,7 +550,22 @@ Resources:
                 "type": "metric",
                 "x": 0,
                 "y": 12,
-                "width": 24,
+                "width": 12,
+                "height": 6,
+                "properties": {
+                  "title": "ElastiCache Redis - CPUUtilization (%)",
+                  "region": "${AWS::Region}",
+                  "period": 60,
+                  "metrics": [
+                    ["AWS/ElastiCache", "CPUUtilization", "CacheClusterId", "${ExamRedisCluster}", "CacheNodeId", "0001", {"stat": "Average"}]
+                  ]
+                }
+              },
+              {
+                "type": "metric",
+                "x": 12,
+                "y": 12,
+                "width": 12,
                 "height": 6,
                 "properties": {
                   "title": "DynamoDB - RCU tiêu thụ & Read Throttle",
