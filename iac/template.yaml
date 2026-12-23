@@ -321,7 +321,7 @@ Resources:
           REDIS_HOST: !GetAtt ExamRedisCluster.RedisEndpoint.Address
           REDIS_PORT: !GetAtt ExamRedisCluster.RedisEndpoint.Port
           REDIS_TIMEOUT_MS: "100"
-          CACHE_TTL: "300"
+          CACHE_TTL: "600"
           STALE_TTL: "3600"
           NEGATIVE_TTL: "30"
       Events:
