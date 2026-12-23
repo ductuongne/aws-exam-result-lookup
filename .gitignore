@@ -11,6 +11,7 @@ samconfig.toml
 data/raw/*
 !data/raw/.gitkeep
 *.csv
+!k6_report_*.csv
 !data/sample/sample_scores.csv
 mssv_list.txt
 
