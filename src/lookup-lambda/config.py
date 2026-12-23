@@ -24,7 +24,7 @@ class Settings:
     redis_host: str = ""
     redis_port: int = 6379
     redis_timeout_ms: int = 100
-    cache_ttl: int = 300
+    cache_ttl: int = 600
     stale_ttl: int = 3600
     negative_ttl: int = 30
     dynamo_connect_timeout: float = 1.0
@@ -42,7 +42,7 @@ def load_settings() -> Settings:
         redis_host=os.environ.get("REDIS_HOST", "").strip(),
         redis_port=_parse_int(os.environ.get("REDIS_PORT"), 6379),
         redis_timeout_ms=_parse_int(os.environ.get("REDIS_TIMEOUT_MS"), 100),
-        cache_ttl=_parse_int(os.environ.get("CACHE_TTL"), 300),
+        cache_ttl=_parse_int(os.environ.get("CACHE_TTL"), 600),
         stale_ttl=_parse_int(os.environ.get("STALE_TTL"), 3600),
         negative_ttl=_parse_int(os.environ.get("NEGATIVE_TTL"), 30),
         dynamo_connect_timeout=_parse_float(os.environ.get("DYNAMO_CONNECT_TIMEOUT"), 1.0),
