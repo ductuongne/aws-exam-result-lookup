@@ -2,7 +2,7 @@
 - **Thành viên:** Nông Đức Tường — **MSSV:** `24110376` — **User GitHub:** `ductuongne`
 - **Đề tài:** Exam results lookup system for sudden traffic spikes (Group: Domain Apps)
 - **Phạm vi phụ trách Tuần 3:** Sửa nhãn giờ UTC Tuần 2, viết script Load Test phân phối Zipf 80/20 (k6), kiểm thử chịu lỗi `2 RCU` (Blast Radius) và phân tích số liệu cho Capacity Report.
-- **Thời gian thực hiện:** `19/12/2026` – `26/12/2026` | **Tổng thời lượng:** `8 giờ`.
+- **Thời gian thực hiện:** `19/12/2026` – `25/12/2026` | **Tổng thời lượng:** `9 giờ`.
 
 ---
 
@@ -14,8 +14,8 @@
 | **Ngày 2**<br>*(22/12)* | Đối chiếu dashboard CloudWatch/SNS do Thịnh cấu hình để chuẩn bị chỉ số cần đo khi chạy tải. | — | — | `30 phút` |
 | **Ngày 3**<br>*(23/12)* | Viết script k6 cho các kịch bản Zipf, Uniform, Negative, Chaos; xuất p50/p95/p99, RPS, tỷ lệ lỗi. | `feat/k6-load-script`<br>[`94fcd353`](https://github.com/ductuongne/aws-exam-result-lookup/commit/94fcd353) | `tests/load-test/spike_test.js` | `2.0 giờ` |
 | **Ngày 3**<br>*(23/12)* | Chạy 4 kịch bản, lưu ảnh k6 và CloudWatch. | `docs/loadtest`<br>[`7ffcf80f`](https://github.com/ductuongne/aws-exam-result-lookup/commit/7ffcf80f), [`c982234d`](https://github.com/ductuongne/aws-exam-result-lookup/commit/c982234d), [`ccc4436f`](https://github.com/ductuongne/aws-exam-result-lookup/commit/ccc4436f), [`7b49e4b2`](https://github.com/ductuongne/aws-exam-result-lookup/commit/7b49e4b2), [`94459b36`](https://github.com/ductuongne/aws-exam-result-lookup/commit/94459b36), [`1bac475f`](https://github.com/ductuongne/aws-exam-result-lookup/commit/1bac475f) | `tests/loadtest-results/`<br>`evidence/week-3/k6-loadtest-*.png`<br>`evidence/week-3/cw-loadtest-*.png` | `2.0 giờ` |
-| **Ngày 4**<br>*(24/12)* | Phân tích số liệu k6 và CloudWatch, viết phân tích và báo cáo trong `capacity-report.md`. | | `docs/reports/capacity-report.md` | `3.0 giờ` |
-
+| **Ngày 4**<br>*(24/12)* | Phối hợp với Thịnh phân tích số liệu k6 và CloudWatch sau đó viết phân tích và báo cáo trong `capacity-report.md`. | | `docs/reports/capacity-report.md` | `3.0 giờ` |
+| **Ngày 5**<br>*(25/12)* | Hoàn tiện `worklog` cá nhân | `week3-worklog-dtuong` | `docs\worklog\week-3\worklog-tuong.md` | `1 giờ` |
 
 ---
 
