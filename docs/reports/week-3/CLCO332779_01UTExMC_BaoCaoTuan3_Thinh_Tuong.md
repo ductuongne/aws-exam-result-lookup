@@ -55,21 +55,7 @@ Chi tiết toàn bộ số liệu, công thức và bằng chứng xem tại [`d
 
 ---
 
-## 3. Kế hoạch Tuần 4 (`26/12/2026` – `01/01/2027`)
-
-1. **Kiểm thử tải cực đại `10.000 CCU` (`spike10k`):**
-   - Chạy kịch bản `SCENARIO=spike10k` (`1.000 → 2.500 → 5.000 → 10.000 CCU`) trong `tests/load-test/spike_test.js` từ EC2 load generator.
-   - Ghi nhận **`p50 / p95 / p99` latency**, **error rate** và xác định trần chịu tải đo được (**measured ceiling**) cho Capacity Report cuối kỳ.
-2. **Phân tích tối ưu chi phí cửa sổ 24 giờ sau công bố điểm:**
-   - Lập bảng mô hình hóa & so sánh chi phí 24h theo các mức kích thước API Gateway Cache (`0.5 GB` vs `1.6 GB`), DynamoDB (`Provisioned + Auto Scaling` vs `On-Demand`) và ElastiCache `cache.t3.micro`.
-3. **Dọn dẹp tài nguyên & Chốt chi phí Learner Lab:**
-   - Chạy `sam delete` / xóa các tài nguyên tính phí theo giờ sau khi hoàn tất đo kiểm, chụp ảnh xác nhận cleanup và ghi nhận tổng chi phí cuối đợt (`Final cost`).
-4. **Hoàn thiện Báo cáo tổng kết & Video Demo:**
-   - Chốt sơ đồ kiến trúc hoàn chỉnh, tổng hợp báo cáo cuối kỳ (kèm worklog & AI declaration Tuần 4) và quay **video demo hệ thống ($\le 10$ phút)** chuẩn bị cho buổi phản biện (`04/01/2027`).
-
----
-
-## 4. Khai báo công cụ AI
+## 3. Khai báo công cụ AI
 
 **Phần kê khai công cụ AI chi tiết nằm ở phần `AI HỖ TRỢ` trên website nộp bài.**
 
