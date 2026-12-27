@@ -55,7 +55,23 @@ Chi tiết toàn bộ số liệu, công thức và bằng chứng xem tại [`d
 
 ---
 
-## 3. Khai báo công cụ AI
+## 3. Kế hoạch Tuần 4 dự kiến (`26/12/2026` – `01/01/2027`)
+
+1. **Xây dựng giao diện UI tra cứu điểm thi:**
+   - Thiết kế giao diện web đơn giản kết nối tới API Gateway (`GET /results?mssv=...`) để tra cứu điểm thi trực quan và phục vụ trình diễn hệ thống.
+2. **Kiểm thử tải cực đại `10.000 CCU` (`spike10k`):**
+   - Chạy kịch bản `SCENARIO=spike10k` (`1.000 → 2.500 → 5.000 → 10.000 CCU`) trong `tests/load-test/spike_test.js` từ EC2 load generator.
+   - Ghi nhận **`p50 / p95 / p99` latency**, **error rate** và xác định trần chịu tải đo được (**measured ceiling**) cho Capacity Report cuối kỳ.
+3. **Phân tích chi phí 24 giờ:**
+   - Phân tích chi phí cho cửa sổ lưu lượng 24 giờ sau khi công bố điểm.
+4. **Dọn dẹp tài nguyên & Chốt chi phí Learner Lab:**
+   - Chạy `sam delete` / xóa các tài nguyên tính phí theo giờ sau khi hoàn tất đo kiểm, chụp ảnh xác nhận cleanup và ghi nhận tổng chi phí cuối đợt (`Final cost`).
+5. **Hoàn thiện Báo cáo tổng kết:**
+   - Chốt sơ đồ kiến trúc hoàn chỉnh và tổng hợp báo cáo cuối kỳ.
+
+---
+
+## 4. Khai báo công cụ AI
 
 **Phần kê khai công cụ AI chi tiết nằm ở phần `AI HỖ TRỢ` trên website nộp bài.**
 
