@@ -29,11 +29,11 @@ env/
 # === Node.js / Load Test ===
 node_modules/
 npm-debug.log*
-*.html
 *.json
 !iac/parameters/*.json
 !iac/monitoring/*.json
 !architecture/schemas/*.json
+src/frontend/config.js
 
 # === System & IDE ===
 .DS_Store
