@@ -12,6 +12,9 @@ def build_response(
     headers = {
         "Content-Type": "application/json; charset=utf-8",
         "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET,OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
+        "Access-Control-Expose-Headers": "X-Cache-Status",
     }
     if cache_status:
         headers["X-Cache-Status"] = cache_status
