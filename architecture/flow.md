@@ -24,7 +24,7 @@ Luồng xử lý
             |
             v
 [5] Amazon DynamoDB (Qua Gateway VPC Endpoint)
-    |-- Tìm thấy bản ghi -----------> Lưu Redis (TTL 300s + Stale TTL 3600s) -> Trả về 200 OK
+    |-- Tìm thấy bản ghi -----------> Lưu Redis (TTL 600s + Stale TTL 3600s) -> Trả về 200 OK
     |-- Không có bản ghi -----------> Lưu Redis MSSV không tồn tại (TTL 30s) -> Trả về 404 Not Found
     |-- Xảy ra lỗi -----------------> Quay lại đọc bản stale trong Redis:
             |-- Còn bản stale --------> Trả về 200 OK
